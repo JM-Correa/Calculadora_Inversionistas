@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de inversiones</title>
+    <link rel="stylesheet" href="inversiones.css">
+</head>
+
+<body>
+    <div class="form-row">
+        <h1>CALCULADORA DE INVERSIONES</h1>
+    </div>
+
+    <div class="form-row">
+        <div class="input-block">
+            <label class="input-label" for="capital">Capital</label>
+            <input class="input-control" id="in_capital" type="number" min="1" required>
+        </div>
+
+        <div class="input-block">
+            <label class="input-label" for="interes">Interés (%)</label>
+            <input class="input-control" id="in_interes" type="number" min="0" step="0.01" required>
+        </div>
+
+        <div class="input-block">
+            <label class="input-label" for="deposito">Depósito (mensual)</label>
+            <input class="input-control" id="in_deposito" type="number" min="0" step="0.01" required>
+        </div>
+
+        <div class="input-block">
+            <label class="input-label" for="meses">Meses</label>
+            <input class="input-control" id="in_meses" type="number" min="1" required>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <button id="btn_calcular" onclick="calcularBase()">Calcular base</button>
+    </div>
+<br>
+
+<div class="form-row">
+    <div class="input-block">
+        <label class="input-label" for="monto_add">Monto adicional</label>
+        <input class="input-control" id="in_montoadd" type="text" placeholder="ej. 100 o 50,100 o 3-5" >
+    </div>
+
+    <div class="input-block">
+        <label class="input-label" for="mes_add">Mes(es)</label>
+        <input class="input-control" id="in_mesadd" type="text" placeholder="ej. 3 o 2,4 o 3-5" >
+    </div>
+
+    <div class="input-block">
+        <label class="input-label">Acción</label>
+        <div>
+            <button id="btn_add" onclick="agregarMontosYComparar()">Agregar monto y comparar</button>
+            <button id="btn_clear" onclick="limpiarEscenarios()" style="background:#999;margin-left:8px;">Limpiar</button>
+        </div>
+    </div>
+</div>
+
+    <br>
+
+    <div>
+        <h2>Resultados</h2>
+        <div id="contenedor_tablas"></div>
+    </div>
+
+    
+    <script src="inversiones.js"></script>
+</body>
+
+</html>
